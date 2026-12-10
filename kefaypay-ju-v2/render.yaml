@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: kefaypay-ju-group2
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: APP_PUBLIC_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: PAYMENT_MODE
+        value: demo
+      - key: OPEN_PAYMENTS_CLIENT_WALLET_ADDRESS
+        sync: false
+      - key: OPEN_PAYMENTS_KEY_ID
+        sync: false
+      - key: OPEN_PAYMENTS_PRIVATE_KEY_PATH
+        sync: false
+      - key: OPEN_PAYMENTS_RECEIVER_WALLET_URL
+        sync: false
+      - key: OPEN_PAYMENTS_SENDER_WALLET_URL
+        sync: false
+      - key: OPEN_PAYMENTS_ASSET_CODE
+        sync: false
+      - key: OPEN_PAYMENTS_ASSET_SCALE
+        value: "2"
